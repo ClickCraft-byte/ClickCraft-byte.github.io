@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Summit Ridge Roofing &amp; Exteriors (Sample) | [City, State]</title>
+<meta name="claude:search" content="Luxury roofing company landing page with an interactive 3D roof assembly, free estimate form, material cost estimator, review carousel, and a chat widget that books free storm inspections. Dark obsidian theme with gold accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--bg:#090D16;--gold:#F59E0B;--text:#F8FAFC;--muted:#94A3B8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.2rem,5vw,3.8rem)}h2{font-size:clamp(1.8rem,3.5vw,2.6rem)}
+p{color:var(--muted);margin:0 0 1em}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.gold{color:var(--gold)}
+section{padding:96px 0;position:relative}
+.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:12px;color:var(--gold);font-weight:600}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(9,13,22,.6);border-bottom:1px solid rgba(245,158,11,.18)}
+header .wrap{display:flex;align-items:center;gap:20px;height:70px}
+.logo{font-family:Outfit,sans-serif;font-weight:800;letter-spacing:.04em;text-decoration:none}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:24px;margin-left:auto;font-size:14px}
+nav a{text-decoration:none;opacity:.8;transition:color .3s,opacity .3s}
+nav a:hover{opacity:1;color:var(--gold)}
+.badge{font-size:13px;border:1px solid rgba(245,158,11,.4);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.btn{display:inline-block;background:linear-gradient(135deg,#FBBF24,#F59E0B);color:#090D16;font-weight:700;border:0;padding:12px 22px;border-radius:10px;cursor:pointer;text-decoration:none;font-size:15px;font-family:inherit;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px -8px rgba(245,158,11,.55)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.2)}
+@media(max-width:820px){nav a:not(.btn){display:none}.badge{display:none}}
+
+/* Glass */
+.glass{background:rgba(255,255,255,.05);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:18px;position:relative;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(245,158,11,.55),rgba(255,255,255,.08) 45%,rgba(245,158,11,.3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+
+/* Hero */
+.hero{padding:0;min-height:calc(100vh - 70px);display:flex;align-items:center;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,var(--bg) 22%,rgba(9,13,22,.35) 60%,rgba(9,13,22,.1))}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:60px;padding-bottom:60px}
+.hero .sub{font-size:18px;max-width:520px}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;font-size:14px;color:var(--muted)}
+.modes{display:flex;gap:8px;margin-top:28px;flex-wrap:wrap}
+.modes button{background:rgba(255,255,255,.04);color:var(--text);border:1px solid rgba(255,255,255,.12);padding:9px 16px;border-radius:999px;cursor:pointer;font:500 13px Inter,sans-serif;transition:all .3s cubic-bezier(.2,.8,.2,1)}
+.modes button.on,.modes button:hover{border-color:var(--gold);color:var(--gold);background:rgba(245,158,11,.08)}
+.estimate{padding:28px}
+.estimate h3{font-size:24px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+input,select{background:rgba(9,13,22,.7);border:1px solid rgba(255,255,255,.12);color:var(--text);padding:13px 14px;border-radius:10px;font:15px Inter,sans-serif;width:100%}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.thanks{display:none;color:var(--gold);font-weight:600;margin-top:12px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero::after{background:linear-gradient(180deg,rgba(9,13,22,.4),var(--bg) 92%)}}
+
+/* Services */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+@media(max-width:960px){.grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid4{grid-template-columns:1fr}}
+.tilt{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;padding:28px;cursor:pointer;will-change:transform}
+.tilt:hover{box-shadow:0 40px 70px -30px rgba(245,158,11,.35)}
+.tilt .ico{width:44px;height:44px;border-radius:12px;background:rgba(245,158,11,.12);display:grid;place-items:center;color:var(--gold);font-weight:800;margin-bottom:18px;transform:translateZ(30px)}
+.tilt h3{font-size:21px;transform:translateZ(20px)}
+.tilt p{font-size:14px;transform:translateZ(10px)}
+.tilt .quote{margin-top:14px;font-size:14px;color:var(--gold);font-weight:600;transform:translateZ(16px)}
+
+/* Reviews */
+.viewport{overflow:hidden;margin-top:40px;border-radius:18px}
+.track{display:flex;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.review{flex:0 0 100%;padding:0 11px;box-sizing:border-box}
+@media(min-width:800px){.review{flex-basis:50%}}
+.review .card{padding:30px;height:100%}
+.photo{height:170px;border-radius:12px;margin-bottom:18px;background:linear-gradient(135deg,#1E293B,#0F172A 60%,#78350F);position:relative;overflow:hidden}
+.photo::after{content:"Sample photo";position:absolute;left:12px;bottom:10px;font-size:12px;color:rgba(248,250,252,.7)}
+.stars{color:var(--gold);letter-spacing:3px;font-size:15px}
+.controls{display:flex;gap:10px;margin-top:20px;align-items:center}
+.controls button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(245,158,11,.4);background:transparent;color:var(--gold);font-size:18px;cursor:pointer}
+
+/* Estimator */
+.est{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:40px}
+@media(max-width:860px){.est{grid-template-columns:1fr}}
+.est .glass{padding:34px}
+.out{font-family:Outfit;font-size:clamp(2rem,4vw,2.8rem);font-weight:800;color:var(--gold);margin:6px 0}
+input[type=range]{accent-color:var(--gold);padding:0}
+
+/* Chat widget */
+#chatBtn{position:fixed;right:22px;bottom:22px;z-index:90;width:62px;height:62px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,#FBBF24,#F59E0B);box-shadow:0 14px 30px -6px rgba(245,158,11,.6);font-size:24px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#chatBtn:hover{transform:scale(1.08)}
+#chat{position:fixed;right:22px;bottom:100px;width:min(370px,calc(100vw - 32px));height:480px;z-index:90;display:none;flex-direction:column;overflow:hidden;background:rgba(15,23,42,.8)}
+#chat.open{display:flex}
+#chat header.ch{position:static;background:transparent;border:0;height:auto;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.08);backdrop-filter:none;display:block}
+#msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.45}
+.msg.bot{background:rgba(255,255,255,.07);align-self:flex-start}
+.msg.me{background:rgba(245,158,11,.18);align-self:flex-end}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px}
+.chips button{background:transparent;border:1px solid rgba(245,158,11,.4);color:var(--gold);border-radius:999px;padding:6px 12px;font:12px Inter,sans-serif;cursor:pointer}
+#chatForm{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(255,255,255,.08)}
+#chatForm input{padding:10px 12px}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}@media(max-width:560px){.grid3{grid-template-columns:1fr}}
+.shot{overflow:hidden;padding:0;cursor:default}.shot .pic{height:190px}.shot .cap{padding:18px 20px}.shot h3{font-size:18px;margin:0 0 4px}.shot p{font-size:13px;margin:0}
+.stat{padding:24px}.stat b{font-family:Outfit,sans-serif;font-size:38px;color:var(--gold);display:block;line-height:1.1}.stat span{font-size:13px;color:var(--muted)}
+.plain{padding:26px}
+details{padding:18px 22px;margin-bottom:12px;cursor:pointer}details summary{font-family:Outfit,sans-serif;font-weight:600;font-size:18px;list-style:none}details p{margin:10px 0 0}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}@media(max-width:820px){.fgrid{grid-template-columns:1fr 1fr}}
+footer b{color:var(--text)}
+[hidden]{display:none!important}
+#demo{background:#1E293B;color:#FDE68A;font-size:13px;text-align:center;padding:8px 14px}
+#storm{background:linear-gradient(90deg,#92400E,#B45309);color:#fff;font-size:14px;padding:12px 44px;text-align:center;position:relative}
+#storm button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+#mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:80;background:rgba(9,13,22,.95);border-top:1px solid rgba(245,158,11,.3);padding:10px;gap:10px}
+#mbar a{flex:1;text-align:center}
+@media(max-width:820px){#mbar{display:flex}#chatBtn{bottom:84px!important}}
+.ba{position:relative;aspect-ratio:3/2;border-radius:18px;overflow:hidden;max-width:900px;margin:36px auto 0}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba input{position:absolute;bottom:14px;left:10%;width:80%;z-index:2}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
+.team .glass{padding:28px;text-align:center}
+.av{width:84px;height:84px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:linear-gradient(135deg,#FBBF24,#92400E);color:#090D16;font:800 26px Outfit,sans-serif}
+@media(max-width:820px){.team{grid-template-columns:1fr}}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:36px 0;font-size:14px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="demo">Demo website: all company details, names, reviews, stats, and projects are sample content for illustration only.</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">SUMMIT RIDGE <span>ROOFING</span></a>
+    <span class="badge">★ Sample rating 4.9</span>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      
+      
+      <a class="btn" href="tel:+15552345678">Call (555) 234-5678</a>
+    </nav>
+  </div>
+</header>
+
+<div id="storm">Sample alert: Hail reported in your area? Book a free storm inspection. <a href="#home" style="color:#FDE68A">Book now</a><button onclick="this.parentNode.remove()" aria-label="Close">×</button></div>
+<section class="hero" id="top" data-pg="home">
+  <img class="hero-img" src="img/hero-timber-frame.jpg" alt="" aria-hidden="true">
+  <canvas id="scene" aria-label="Interactive 3D roof construction"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow rv">Premium Residential &amp; Commercial · [City, State]</div>
+      <h1 class="rv">Architectural Roofing Built to Outlast Every Storm in <span class="gold">[City]</span></h1>
+      <p class="sub rv">Licensed, insured crews. Framing, underlayment, and finish engineered as one system, backed by a written warranty.</p>
+      <div class="trust rv"><span>✓ Sample: licensed &amp; insured</span><span>✓ Manufacturer-certified</span><span>✓ Free inspections</span></div>
+      <div class="modes rv" role="group" aria-label="Roof layers">
+        <button data-m="0">Framing</button>
+        <button data-m="1">Underlayment</button>
+        <button data-m="2" class="on">Finished Roof</button>
+      </div>
+    </div>
+    <div class="glass estimate rv">
+      <div class="eyebrow">Free · 60 seconds</div>
+      <h3>Get Your Free 60-Second Roof Estimate</h3>
+      <form id="leadForm">
+        <div class="field"><label for="n">Full Name</label><input id="n" required autocomplete="name"></div>
+        <div class="field"><label for="p">Phone</label><input id="p" type="tel" required autocomplete="tel"></div>
+        <div class="row2">
+          <div class="field"><label for="s">Roof Service</label>
+            <select id="s"><option>Full Roof Replacement</option><option>Storm &amp; Hail Restoration</option><option>Standing-Seam Metal</option><option>Emergency Leak Repair</option></select></div>
+          <div class="field"><label for="z">Zip Code</label><input id="z" inputmode="numeric" required autocomplete="postal-code"></div>
+        </div>
+        <button class="btn" style="width:100%">Get My Free Estimate</button>
+        <div class="thanks" id="thanks">Thank you. A roofing specialist will call you within 1 business hour.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section data-pg="home services" id="services">
+  <div class="wrap">
+    <div class="eyebrow rv">Services</div>
+    <h2 class="rv">Engineered Protection, Finished Flawlessly</h2>
+    <div class="grid4">
+      <div class="glass tilt rv" data-svc="Full Roof Replacement"><div class="ico">01</div><h3>Full Roof Replacement</h3><p>Complete tear-off, new decking where needed, and premium underlayment.</p><div class="quote">Get a quote →</div></div>
+      <div class="glass tilt rv" data-svc="Storm &amp; Hail Restoration"><div class="ico">02</div><h3>Storm &amp; Hail Restoration</h3><p>We document damage and work with your insurer from first inspection to final invoice.</p><div class="quote">Get a quote →</div></div>
+      <div class="glass tilt rv" data-svc="Standing-Seam Metal"><div class="ico">03</div><h3>Standing-Seam Metal</h3><p>Concealed fasteners and 50+ year lifespan for modern and high-wind properties.</p><div class="quote">Get a quote →</div></div>
+      <div class="glass tilt rv" data-svc="Emergency Leak Repair"><div class="ico">04</div><h3>Emergency Leak Repair</h3><p>Rapid response and temporary protection to stop water intrusion today.</p><div class="quote">Get a quote →</div></div>
+    </div>
+  </div>
+</section>
+
+<section data-pg="about" class="tight" style="padding-top:0"><div class="wrap"><div class="eyebrow rv">Sample figures · replace with your own</div><div class="grid4" style="margin-top:18px"><div class="glass stat rv"><b>12</b><span>Years in business</span></div><div class="glass stat rv"><b>1,400+</b><span>Roofs completed</span></div><div class="glass stat rv"><b>4.9★</b><span>Average review score</span></div><div class="glass stat rv"><b>15 yr</b><span>Workmanship warranty</span></div></div></div></section>
+
+<section data-pg="services about" id="process"><div class="wrap">
+  <div class="eyebrow rv">Our Process</div>
+  <h2 class="rv">From First Call to Final Walkthrough</h2>
+  <div class="grid4">
+    <div class="glass plain rv"><div class="ico" style="color:var(--gold);font-weight:800;margin-bottom:12px">01</div><h3 style="font-size:20px">Free Inspection</h3><p style="font-size:14px">Drone and hands-on review of decking, flashing, vents, and storm damage, with photos sent to you.</p></div>
+    <div class="glass plain rv"><div class="ico" style="color:var(--gold);font-weight:800;margin-bottom:12px">02</div><h3 style="font-size:20px">Clear Written Proposal</h3><p style="font-size:14px">Line-item pricing, material specs, and a fixed schedule. No surprise change orders.</p></div>
+    <div class="glass plain rv"><div class="ico" style="color:var(--gold);font-weight:800;margin-bottom:12px">03</div><h3 style="font-size:20px">Precision Installation</h3><p style="font-size:14px">Crews protect landscaping, run magnetic nail sweeps daily, and send end-of-day photo updates.</p></div>
+    <div class="glass plain rv"><div class="ico" style="color:var(--gold);font-weight:800;margin-bottom:12px">04</div><h3 style="font-size:20px">Walkthrough &amp; Warranty</h3><p style="font-size:14px">We inspect together, register your warranty, and stay available for the life of the roof.</p></div>
+  </div>
+</div></section>
+
+<section data-pg="gallery" id="work"><div class="wrap">
+  <div class="eyebrow rv">Recent Work · Sample</div>
+  <h2 class="rv">Project Gallery</h2>
+  <p class="rv">Illustrated examples. Replace these with your real job photos.</p>
+  <div class="grid3" id="gallery"></div>
+</div></section>
+
+<section data-pg="home" id="reviews">
+  <div class="wrap">
+    <div class="eyebrow rv">Google Reviews · Sample Content</div>
+    <h2 class="rv">What Homeowners Say</h2>
+    <div class="viewport rv"><div class="track" id="track"></div></div>
+    <div class="controls"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div>
+  </div>
+</section>
+
+<section data-pg="services" id="estimator">
+  <div class="wrap">
+    <div class="eyebrow rv">Instant Ballpark</div>
+    <h2 class="rv">Roofing Cost &amp; Material Estimator</h2>
+    <div class="est">
+      <div class="glass rv">
+        <div class="field"><label for="sq">Roof size: <span class="gold" id="sqOut">2,000</span> sq ft</label>
+          <input id="sq" type="range" min="800" max="6000" step="50" value="2000"></div>
+        <div class="field"><label for="mat">Material</label>
+          <select id="mat"><option value="5.5">Architectural Shingle</option><option value="11">Standing Seam Metal</option><option value="22">Designer Slate</option></select></div>
+      </div>
+      <div class="rv">
+        <p>Estimated installed range</p>
+        <div class="out" id="out">$0 – $0</div>
+        <p id="fin" style="font-size:14px"></p>
+        <p style="font-size:14px">Ballpark only. Your final quote follows a free on-site inspection and accounts for pitch, penetrations, decking, and local code.</p>
+        <a class="btn" href="#contact">Lock In My Exact Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-pg="gallery" id="proof"><div class="wrap">
+  <div class="eyebrow rv">Before &amp; After · Sample</div>
+  <h2 class="rv">See the Difference</h2>
+  <p class="rv">Demo comparison using sample images. Drag the slider.</p>
+  <div class="ba rv"><img src="img/gallery-colonial-reroof.jpg" alt="Sample after"><img id="bfImg" src="img/gallery-shingle-tearoff.jpg" alt="Sample before" style="clip-path:inset(0 50% 0 0)"><input id="baR" type="range" min="0" max="100" value="50" aria-label="Before and after slider"></div>
+</div></section>
+
+<section data-pg="about" id="team"><div class="wrap">
+  <div class="eyebrow rv">Our Team · Sample</div>
+  <h2 class="rv">Meet the Crew Leads</h2>
+  <div class="team">
+    <div class="glass rv"><div class="av">AM</div><h3>Alex Morgan</h3><p>Owner (sample). Sample bio: 15 years leading residential installs.</p></div>
+    <div class="glass rv"><div class="av">JL</div><h3>Jordan Lee</h3><p>Crew Lead (sample). Sample bio: specialist in standing-seam metal.</p></div>
+    <div class="glass rv"><div class="av">SP</div><h3>Sam Patel</h3><p>Estimator (sample). Sample bio: handles inspections and insurance reports.</p></div>
+  </div>
+</div></section>
+
+<section data-pg="contact" id="faq"><div class="wrap" style="max-width:820px">
+  <div class="eyebrow rv">FAQ</div>
+  <h2 class="rv">Common Questions</h2>
+  <details class="glass rv"><summary>Do you handle insurance claims?</summary><p>Yes. We document damage with photos and a written report, meet your adjuster on-site, and explain the scope in plain language. You are never asked to pay out of pocket for the paperwork.</p></details>
+  <details class="glass rv"><summary>How long does a typical replacement take?</summary><p>Most single-family homes are finished in one to three days, depending on size, pitch, and weather. Your proposal lists the exact schedule before work begins.</p></details>
+  <details class="glass rv"><summary>Which roofing materials do you recommend?</summary><p>Architectural shingles offer the best value. Standing-seam metal suits high-wind or modern properties. Designer slate is ideal for heritage homes. We will recommend what fits your budget and structure.</p></details>
+  <details class="glass rv"><summary>Is my warranty transferable?</summary><p>Workmanship warranties transfer to a new owner when the home is sold. Manufacturer warranties vary by product and are explained in your proposal.</p></details>
+  <details class="glass rv"><summary>Do you offer financing?</summary><p>We offer flexible financing options through partner lenders, subject to credit approval. Ask our team for current terms.</p></details>
+</div></section>
+
+<section data-pg="contact" id="contact"><div class="wrap">
+  <div class="eyebrow">Contact · Sample</div>
+  <h2>Visit or Call Our Sample Office</h2>
+  <div class="grid3">
+    <div class="glass plain"><h3>Phone</h3><p>(555) 234-5678 (sample number)</p></div>
+    <div class="glass plain"><h3>Email</h3><p>hello@example.com (sample)</p></div>
+    <div class="glass plain"><h3>Office hours</h3><p>Mon–Sat 7am–6pm (sample)</p></div>
+  </div>
+  <div class="glass plain" style="margin-top:22px"><h3>Service area</h3><p>Sample neighborhoods: Riverside, Oak Hill, Maple Park. Replace with your real service area.</p></div>
+  <div class="glass plain" style="margin-top:22px"><h3>Privacy (sample)</h3><p>We use the details you submit only to respond to your request. This is placeholder text; have a legal professional write your real privacy policy and terms before launch.</p></div>
+</div></section>
+
+<footer>
+  <div class="wrap fgrid">
+    <div><b class="logo">SUMMIT RIDGE <span class="gold">ROOFING</span></b><p>Premium residential and commercial roofing in [City, State]. Sample: licensed and insured.</p></div>
+    <div><b>Services</b><p>Full replacement<br>Storm restoration<br>Standing-seam metal<br>Emergency repair</p></div>
+    <div><b>Company</b><p>Our process<br>Recent work<br>Reviews<br>Estimator</p></div>
+    <div><b>Contact</b><p>(555) 234-5678<br>hello@example.com<br>Mon–Sat 7am–6pm</p></div>
+  </div>
+  <div class="wrap" style="margin-top:28px;font-size:12px">© Summit Ridge Roofing &amp; Exteriors (sample name) · Sample template content for demonstration</div>
+</footer>
+
+<div id="mbar"><a class="btn" href="tel:+15552345678">Call Now</a><a class="btn ghost" href="#home">Free Estimate</a></div>
+<button id="chatBtn" aria-label="Open roofing assistant">💬</button>
+<div id="chat" class="glass" role="dialog" aria-label="Roofing assistant">
+  <header class="ch"><strong>Roofing Assistant</strong><div style="font-size:12px;color:var(--muted)">Answers instantly · Books free inspections</div></header>
+  <div id="msgs"></div>
+  <div class="chips">
+    <button data-q="Book a free storm inspection">Storm inspection</button>
+    <button data-q="How much does a roof cost?">Cost</button>
+    <button data-q="Tell me about standing seam metal">Metal roofs</button>
+    <button data-q="I have an active leak">Emergency leak</button>
+  </div>
+  <form id="chatForm"><input id="chatIn" placeholder="Ask a roofing question…" autocomplete="off"><button class="btn" style="padding:10px 14px">Send</button></form>
+</div>
+
+<script>
+/* ---------- Three.js roof assembly ---------- */
+(function(){
+  const cv=document.getElementById('scene');
+  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(36,1,.1,100);
+  cam.position.set(0,2.4,12);cam.lookAt(0,1.7,0);
+  scene.add(new THREE.AmbientLight(0xffffff,.5));
+  const key=new THREE.DirectionalLight(0xffe2a8,1.2);key.position.set(5,9,6);scene.add(key);
+  const rim=new THREE.DirectionalLight(0x6E8BB8,.6);rim.position.set(-6,4,-4);scene.add(rim);
+  const house=new THREE.Group();scene.add(house);
+  const mat=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.2},o));
+  const M={wood:mat(0xB08A5A),felt:mat(0x1E293B,{roughness:.95}),shA:mat(0x334155,{roughness:.45,metalness:.35}),shB:mat(0x475569,{roughness:.45,metalness:.35}),gold:mat(0xF59E0B,{metalness:.85,roughness:.25}),wall:mat(0x0F172A,{roughness:.9})};
+  const items=[];
+  const add=(geo,m,layer,parent)=>{const o=new THREE.Mesh(geo,m);o.scale.setScalar(0.0001);o.userData={layer,s:0,sp:.035+Math.random()*.05};(parent||house).add(o);items.push(o);return o;};
+  const box=(x,y,z)=>new THREE.BoxGeometry(x,y,z);
+
+  // Walls and framing (layer 0)
+  add(box(4,1.6,3),M.wall,0).position.set(0,.8,0);
+  const L=2.66,th=Math.atan(1.5/2.2);
+  [-1,1].forEach(sx=>{
+    const g=new THREE.Group();g.position.set(sx*1.1,2.35,0);g.rotation.z=-sx*th;house.add(g);
+    [-1.4,-.7,0,.7,1.4].forEach(z=>add(box(L,.12,.12),M.wood,0,g).position.set(0,-.14,z));       // rafters
+    add(box(L,.04,3.1),M.felt,1,g).position.set(0,-.03,0);                                        // underlayment
+    for(let i=0;i<10;i++){                                                                         // shingle courses
+      add(box(.25,.05,3.1),i%2?M.shA:M.shB,2,g).position.set(-L/2+.15+i*.26,.04,0);
+    }
+  });
+  add(box(.32,.14,3.3),M.gold,2).position.set(0,3.2,0);                                            // ridge cap
+
+  let mode=0;
+  const setMode=m=>{mode=m;document.querySelectorAll('.modes button').forEach(b=>b.classList.toggle('on',+b.dataset.m===m));};
+  document.querySelectorAll('.modes button').forEach(b=>b.addEventListener('click',()=>setMode(+b.dataset.m)));
+  setTimeout(()=>setMode(1),900);setTimeout(()=>setMode(2),2300);
+
+  let mx=0,my=0;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+
+  function resize(){const w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+  addEventListener('resize',resize);resize();
+
+  const clock=new THREE.Clock();
+  (function loop(){
+    const t=clock.getElapsedTime();
+    items.forEach(o=>{
+      const target=o.userData.layer<=mode?1:0;
+      o.userData.s+=(target-o.userData.s)*o.userData.sp;
+      o.scale.setScalar(Math.max(o.userData.s,.0001));
+    });
+    house.rotation.y+=((-.55+mx*.7+Math.sin(t*.3)*.08)-house.rotation.y)*.05;
+    house.rotation.x+=((.12+my*.25)-house.rotation.x)*.05;
+    renderer.render(scene,cam);
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ---------- Reveal on scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ---------- 3D tilt cards + instant quote trigger ---------- */
+document.querySelectorAll('.tilt').forEach(c=>{
+  c.addEventListener('pointermove',e=>{
+    const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(900px) rotateX(${-y*10}deg) rotateY(${x*12}deg) translateY(-6px)`;
+  });
+  c.addEventListener('pointerleave',()=>c.style.transform='');
+  c.addEventListener('click',()=>{
+    document.getElementById('s').value=c.dataset.svc.replace('&amp;','&');
+    document.getElementById('n').focus();
+    location.hash='home';setTimeout(()=>document.getElementById('top').scrollIntoView(),60);
+  });
+});
+
+/* ---------- Lead form ---------- */
+document.getElementById('leadForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('thanks').style.display='block';
+  e.target.querySelector('button').disabled=true;
+});
+
+/* ---------- Review carousel ---------- */
+const reviews=[
+  {p:'img/avatar-homeowner.jpg',n:'Maria T.',c:'Homeowner, [City]',t:'Crew arrived on time, protected the landscaping, and cleaned up every nail. The roof looks exceptional.'},
+  {n:'David R.',c:'Storm claim, [City]',t:'They documented hail damage thoroughly and handled the insurance paperwork so I did not have to.'},
+  {n:'Priya S.',c:'Standing-seam metal',t:'The metal roof is quiet in rain and the detailing around the skylights is clean and precise.'},
+  {n:'James L.',c:'Emergency repair',t:'Called at 7 pm after a leak, and they had a crew on my roof the next morning. Very professional.'},
+  {n:'Angela M.',c:'Full replacement, [City]',t:'Quoted the job clearly, finished two days early, and the final walkthrough was thorough. Highly recommend.'},
+  {n:'Robert K.',c:'Commercial low-slope',t:'Managed our warehouse membrane replacement with minimal disruption. Their project manager answered every call.'},
+  {n:'Elena V.',c:'Designer slate',t:'I was nervous about slate, but the team explained every step. The result is stunning and the curb appeal is incredible.'},
+  {n:'Samuel N.',c:'Gutters & exterior',t:'Fair pricing, tidy crew, and they caught a flashing problem the previous contractor missed. Great communication.'}
+];
+const track=document.getElementById('track');
+track.innerHTML=reviews.map(r=>`<div class="review"><div class="glass card" style="height:100%"><div class="photo" style="${r.p?`background:url(${r.p}) center/cover`:''}"></div><div class="stars">★★★★★</div><p style="color:var(--text);margin:10px 0 14px">“${r.t}”</p><strong>${r.n}</strong> <span style="color:var(--muted);font-size:13px">· ${r.c}</span></div></div>`).join('');
+let ri=0;const per=()=>innerWidth>=800?2:1;
+const maxI=()=>Math.max(0,reviews.length-per());
+function go(i){ri=(i+maxI()+1)%(maxI()+1);track.style.transform=`translateX(-${ri*(100/per())}%)`;}
+document.getElementById('prev').onclick=()=>go(ri-1);
+document.getElementById('next').onclick=()=>go(ri+1);
+setInterval(()=>go(ri+1),5500);
+addEventListener('resize',()=>go(0));
+
+/* ---------- Sample gallery ---------- */
+const svgRoofOld=(c,a)=>`<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><defs><linearGradient id="s${c.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F1A2E"/><stop offset="1" stop-color="${a}"/></linearGradient></defs><rect width="300" height="190" fill="url(#s${c.slice(1)})"/><circle cx="250" cy="36" r="18" fill="#F59E0B" opacity=".25"/><rect y="150" width="300" height="40" fill="#0B1220"/><rect x="64" y="96" width="172" height="70" fill="#1E293B"/><polygon points="44,100 150,34 256,100" fill="${c}"/><polygon points="44,100 150,34 150,100" fill="rgba(255,255,255,.07)"/><g fill="#F59E0B" opacity=".8"><rect x="84" y="76" width="42" height="14" opacity=".6"/><rect x="174" y="76" width="42" height="14" opacity=".6"/></g><rect x="130" y="120" width="40" height="46" fill="#0F172A"/></svg>`;
+const svgRoof=(c,a)=>{const id=c.slice(1);return `<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><defs><linearGradient id="sky${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E3A5F"/><stop offset=".75" stop-color="#F59E0B" stop-opacity=".35"/></linearGradient><pattern id="sh${id}" width="14" height="9" patternUnits="userSpaceOnUse"><rect width="14" height="9" fill="${c}"/><path d="M0 9H14M7 0V9" stroke="rgba(0,0,0,.4)" stroke-width="1"/></pattern></defs><rect width="300" height="190" fill="url(#sky${id})"/><circle cx="244" cy="38" r="15" fill="#FDE68A" opacity=".85"/><rect x="28" y="40" width="44" height="12" rx="6" fill="#fff" opacity=".12"/><rect y="150" width="300" height="40" fill="#14202E"/><rect x="0" y="148" width="300" height="4" fill="#1F2A3A"/><circle cx="26" cy="128" r="22" fill="#14532D"/><rect x="23" y="140" width="6" height="14" fill="#3F2A1A"/><circle cx="278" cy="124" r="24" fill="#166534"/><rect x="275" y="138" width="6" height="14" fill="#3F2A1A"/><rect x="58" y="94" width="184" height="62" fill="#E2E8F0"/><path d="M58 110H242M58 126H242" stroke="#CBD5E1" stroke-width="1"/><polygon points="40,100 150,32 260,100" fill="url(#sh${id})"/><polygon points="40,100 150,32 150,100" fill="rgba(255,255,255,.06)"/><polygon points="40,100 260,100 256,104 44,104" fill="#F59E0B" opacity=".7"/><rect x="196" y="44" width="14" height="34" fill="#64748B"/><rect x="78" y="108" width="36" height="28" fill="#0F172A" stroke="#F8FAFC" stroke-width="2"/><rect x="186" y="108" width="36" height="28" fill="#0F172A" stroke="#F8FAFC" stroke-width="2"/><path d="M96 108V136M78 122H114M204 108V136M186 122H222" stroke="#F8FAFC" stroke-width="1.5"/><rect x="80" y="110" width="32" height="24" fill="#F59E0B" opacity=".35"/><rect x="188" y="110" width="32" height="24" fill="#F59E0B" opacity=".35"/><rect x="133" y="120" width="34" height="36" fill="#334155"/><circle cx="160" cy="140" r="1.6" fill="#F59E0B"/></svg>`;};
+const shots=[
+  {t:'Modern Colonial Replacement',m:'Architectural shingle · 2,400 sq ft',c:'#334155',a:'#1E293B'},
+  {t:'Coastal Standing-Seam Metal',m:'Standing-seam metal · 3,100 sq ft',c:'#64748B',a:'#334155'},
+  {t:'Hail Restoration Claim',m:'Storm restoration · 1,800 sq ft',c:'#3B4A5E',a:'#1E293B'},
+  {t:'Designer Slate Estate',m:'Designer slate · 4,600 sq ft',c:'#2B3A4F',a:'#0F172A'},
+  {t:'Commercial Low-Slope Membrane',m:'Commercial TPO · 12,000 sq ft',c:'#374151',a:'#1F2937'},
+  {t:'Emergency Leak Repair',m:'Same-day repair · flashing',c:'#4A3F2E',a:'#1E293B'}
+];
+const IMGS=['img/gallery-colonial-reroof.jpg','img/gallery-coastal-metal.jpg','img/gallery-shingle-tearoff.jpg','img/gallery-slate-estate.jpg','img/gallery-commercial-tpo.jpg','img/gallery-chimney-repair.jpg'];
+const gal=document.getElementById('gallery');
+gal.innerHTML=shots.map((s,i)=>`<div class="glass tilt shot"><div class="pic"><img src="${IMGS[i]}" alt="${s.t}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div><div class="cap"><h3>${s.t}</h3><p>${s.m}</p></div></div>`).join('');
+gal.querySelectorAll('.tilt').forEach(c=>{
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateX(${-y*8}deg) rotateY(${x*10}deg) translateY(-6px)`;});
+  c.addEventListener('pointerleave',()=>c.style.transform='');
+});
+
+/* ---------- Estimator ---------- */
+const sq=document.getElementById('sq'),mat=document.getElementById('mat'),out=document.getElementById('out'),sqOut=document.getElementById('sqOut');
+function calc(){
+  const v=+sq.value,rate=+mat.value,lo=Math.round(v*rate*.9/500)*500,hi=Math.round(v*rate*1.15/500)*500;
+  sqOut.textContent=v.toLocaleString();
+  out.textContent=`$${lo.toLocaleString()} – $${hi.toLocaleString()}`;
+  document.getElementById('fin').textContent=`Sample illustration: about $${Math.round(lo/60).toLocaleString()}–$${Math.round(hi/60).toLocaleString()} per month over 60 months, before interest. Not an offer.`;
+  document.getElementById('baR').oninput=e=>{document.getElementById('bfImg').style.clipPath=`inset(0 ${100-e.target.value}% 0 0)`;};
+}
+sq.addEventListener('input',calc);mat.addEventListener('change',calc);calc();
+
+/* ---------- Chat widget (rule-based, no backend) ---------- */
+const chat=document.getElementById('chat'),msgs=document.getElementById('msgs');
+let step=null;
+function say(t,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+function bot(t){setTimeout(()=>say(t,'bot'),350);}
+document.getElementById('chatBtn').onclick=()=>{chat.classList.toggle('open');if(!msgs.childElementCount)bot('Hi, I\'m your roofing assistant. I can answer questions, check storm inspection availability, or book a free roof inspection.');};
+function respond(q){
+  const s=q.toLowerCase();
+  if(step==='date'){step='time';return 'Morning (8am–12pm) or afternoon (1pm–5pm)?';}
+  if(step==='time'){step='phone';return 'Great. What is the best phone number to confirm your inspection?';}
+  if(step==='phone'){step=null;return 'You\'re tentatively booked. A certified inspector will call to confirm within 1 business hour. Thank you!';}
+  if(/leak|drip|emergenc|water/.test(s))return 'Active leaks are urgent. Move valuables away from the drip and call (555) 234-5678 for same-day emergency dispatch.';
+  if(/storm|hail|inspect|book|appoint/.test(s)){step='date';return 'I can book your free roof inspection. Which day works best: today, tomorrow, or later this week?';}
+  if(/cost|price|how much/.test(s))return 'Most homes land between $8,000 and $25,000, depending on size and material. Try the estimator on this page for a ballpark range.';
+  if(/metal|standing/.test(s))return 'Standing-seam metal lasts 50+ years, sheds snow and hail well, and suits modern architecture. It is installed with concealed fasteners.';
+  return 'Happy to help with roofing questions, storm inspections, or free roof visits. What would you like to know?';
+}
+function send(q){if(!q.trim())return;say(q,'me');bot(respond(q));}
+document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('chatIn');send(i.value);i.value='';});
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>send(b.dataset.q));
+/* ---------- Hash router: Home, Services, Gallery, About, Contact ---------- */
+const PAGES=['home','services','gallery','about','contact'];
+function route(){let p=location.hash.slice(1);if(!PAGES.includes(p))p='home';document.querySelectorAll('[data-pg]').forEach(el=>{el.hidden=!el.dataset.pg.split(' ').includes(p);});document.querySelectorAll('nav a').forEach(a=>{a.style.color=a.getAttribute('href')==='#'+p?'var(--gold)':'';});window.scrollTo(0,0);}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
